@@ -142,13 +142,13 @@
 \end{respuesta}
 
 \begin{respuesta}[a.2 -- Decisión y opciones descartadas]
-	\textbf{Opción elegida (o combinación):} \guia{...}
+	\textbf{Opción elegida (o combinación):} \guia{Tres servicios con cola de mensajes la primera lecturas, la segunda plantillas con portal y la tercera pago con notificaciones. REST queda solo para consultar la deuda. No separo las cinco funciones porque hay 3 desarrolladores y 3 servidores.}
 	\vspace{0.8cm}
 
-	\textbf{Por qué descarto cada una de las otras opciones (con datos del caso):} \guia{...}
+	\textbf{Por qué descarto cada una de las otras opciones (con datos del caso):} \guia{Descarto SOA y los microservicios sincronos porque necesitan respuesta en el momento.}
 	\vspace{1.6cm}
 
-	\textbf{Qué pierdo al elegir esta opción:} \guia{...}
+	\textbf{Qué pierdo al elegir esta opción:} \guia{Pierdo simplicidad hay que mantener el broker y es mas dificil encontrar un error que pasa por varios servicios. Ademas, la deuda  puede salir pendiente unos segundos despues de pagar.}
 	\vspace{0.8cm}
 \end{respuesta}
 
