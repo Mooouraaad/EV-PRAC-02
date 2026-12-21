@@ -82,10 +82,10 @@
 \renewcommand{\arraystretch}{1.5}
 \begin{tabularx}{\linewidth}{@{}L{3.6cm}Y@{}}
 	\toprule
-	\textbf{Estudiante:} & \guia{Apellidos y nombres} \\
-	\textbf{Cédula:} & \guia{0000000000} \\
+	\textbf{Estudiante:} & \guia{ZAMBRANO YONG ANGEL DANIEL} \\
+	\textbf{Cédula:} & \guia{1250062336} \\
 	\textbf{Paralelo:} & B \\
-	\textbf{Fecha:} & \guia{dd/mm/aaaa} \\
+	\textbf{Fecha:} & \guia{21/12/2026} \\
 	\textbf{Docente:} & Gleiston Cicerón Guerrero Ulloa \\
 	\bottomrule
 \end{tabularx}
@@ -129,8 +129,8 @@
 		\toprule
 		\textbf{Criterio del caso} & \textbf{Monolito modular} & \textbf{SOA (servicios)} & \textbf{Microservicios síncronos} & \textbf{Microservicios con cola de mensajes} \\
 		\midrule
-		Portal saturado que bloquea el envío de lecturas & \guia{...} & \guia{...} & \guia{...} & \guia{...} \\
-		Pasarela de pagos que tarda hasta 25 s & \guia{...} & \guia{...} & \guia{...} & \guia{...} \\
+		Portal saturado que bloquea el envío de lecturas & \guia{No cambia si el portal se satura del 1 a 5, las lecturas se traban igual.} & \guia{No cambia los servicios se separan, pero usan la misma base, como muchas consultas se llena al guardar la lectura tarda} & \guia{No cambia porque si el servicio de lecturas llama a otro que esta saturado, se queda en esperando una respuesta que puede no llegar, y la lectura no se guarda} & \guia{Resuelve la lectura espera en la cola y no se pierde, aunque se procese con algo de retraso} \\
+		Pasarela de pagos que tarda hasta 25 s & \guia{...} & \guia{Mejora a medias el calculo de planilla ya no se detiene porque el cobro es un servicio aparte, pero el portal sigue esperando la respuesta de la pasarela} & \guia{...} & \guia{Resulve el portal muestra por ejemplo 'pago en proceso' y no se queda esperando los 25s, pero hay que avisar al ciudadano cuando se confirme por medio de REALIZADO o COMPLETADO } \\
 		Pérdida de señal de 15 a 60 min & \guia{...} & \guia{...} & \guia{...} & \guia{...} \\
 		Actualizar sin detener el sistema & \guia{...} & \guia{...} & \guia{...} & \guia{...} \\
 		Equipo de 3 desarrolladores & \guia{...} & \guia{...} & \guia{...} & \guia{...} \\
