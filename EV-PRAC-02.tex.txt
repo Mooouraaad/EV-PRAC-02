@@ -199,8 +199,8 @@
 		\toprule
 		\textbf{Interacción} & \textbf{Síncrona o asíncrona} & \textbf{Tecnología} & \textbf{Si el receptor está caído} & \textbf{Justificación con datos del caso} \\
 		\midrule
-		1. Un lecturista envía una lectura desde su tableta & \guia{...} & \guia{...} & \guia{...} & \guia{...} \\
-		2. El portal solicita el cobro a la pasarela de pagos & \guia{...} & \guia{...} & \guia{...} & \guia{...} \\
+		1. Un lecturista envía una lectura desde su tableta & \guia{Asincrona} & \guia{Cola con RabbitMQ} & \guia{Si esta caido la tableta guarda la lectura y la reenvia hasta que le respondan 'Recibida'} & \guia{Justificacion la selak se corta en 15 a 60min. un ID unico evita repetir la lectura.} \\
+		2. El portal solicita el cobro a la pasarela de pagos & \guia{Asincrona} & \guia{cola con RabbitMQ} & \guia{Si esta caido la pasarela tarda hasta 25 s. Solo espera el servicio de pagos, lo que es portal y planilla siguen} & \guia{...} \\
 		3. Un ciudadano consulta su deuda & \guia{...} & \guia{...} & \guia{...} & \guia{...} \\
 		4. Al confirmarse un pago, se envía el SMS y se actualiza la deuda & \guia{...} & \guia{...} & \guia{...} & \guia{...} \\
 		\bottomrule
