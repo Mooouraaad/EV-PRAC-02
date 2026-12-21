@@ -158,19 +158,33 @@
 \begin{respuesta}[b.1 -- Diagrama de componentes y comunicación]
 	\guia{Reemplace el esqueleto por su diagrama. Use líneas continuas para comunicación sincrónica y discontinuas para asíncrona.}
 
-	\begin{center}
-		\begin{tikzpicture}[
-			comp/.style={draw=uteqBlue, fill=uteqBlue!6, rounded corners=2pt, minimum width=3cm, minimum height=0.9cm, align=center, font=\small},
-			sinc/.style={-{Stealth}, thick, uteqBlue},
-			asinc/.style={-{Stealth}, thick, dashed, uteqTeal}
-			]
-			\node[comp] (c1) {Componente 1};
-			\node[comp, right=1.6cm of c1] (c2) {Componente 2};
-			\node[comp, below=1.2cm of c1] (c3) {Componente 3};
-			\draw[sinc] (c1) -- node[above, font=\scriptsize]{protocolo} (c2);
-			\draw[asinc] (c1) -- node[left, font=\scriptsize]{evento} (c3);
-		\end{tikzpicture}
-	\end{center}
+\begin{center}
+\begin{tikzpicture}[
+	comp/.style={draw=uteqBlue, fill=uteqBlue!6, rounded corners=2pt, minimum width=3cm, minimum height=1cm, align=center, font=\small},
+	ext/.style={comp, draw=gray, fill=gray!10},
+	sinc/.style={-{Stealth}, thick, uteqBlue},
+	asinc/.style={-{Stealth}, thick, dashed, uteqTeal},
+	falta/.style={-{Stealth}, thick, red},
+	et/.style={font=\scriptsize, align=center}
+	]
+	\node[ext] (tab) at (0,0) {Tabletas\\(12 lecturistas)};
+	\node[comp] (cola) at (5.6,0) {Cola de mensajes\\(RabbitMQ)};
+	\node[comp] (lec) at (11.2,0) {Servicio de\\lecturas};
+	\node[ext] (ciu) at (0,-3.2) {Ciudadano};
+	\node[comp] (por) at (5.6,-3.2) {Servicio de\\planillas y portal};
+	\node[comp] (pag) at (11.2,-3.2) {Servicio de pagos\\y notificaciones};
+	\node[ext] (sms) at (5.6,-6) {Proveedor SMS};
+	\node[ext] (pas) at (11.2,-6) {Pasarela de pagos};
+	\draw[asinc] (tab) -- node[et, above]{lectura} (cola);
+	\draw[asinc] (cola) -- node[et, above]{lectura} (lec);
+	\draw[sinc] (ciu) -- node[et, above]{REST:\\consulta deuda} (por);
+	\draw[asinc] ([xshift=-6mm]por.north) -- node[et, left]{solicitud\\de cobro} ([xshift=-6mm]cola.south);
+	\draw[asinc] ([xshift=6mm]cola.south) -- node[et, right, pos=0.62]{pago\\confirmado} ([xshift=6mm]por.north);
+	\draw[asinc, {Stealth}-{Stealth}] (cola.south east) -- node[et, above right]{cobro /\\pago confirmado} (pag.north west);
+	\draw[falta] (pag) -- node[et, right]{cobro} (pas);
+	\draw[falta] (pag) -- node[et, below right]{SMS} (sms);
+\end{tikzpicture}
+\end{center}
 \end{respuesta}
 
 \begin{respuesta}[b.2 -- Funciones separadas y funciones que quedan juntas]
@@ -210,8 +224,8 @@
 \end{respuesta}
 
 \begin{respuesta}[c.2 -- ¿Cola de mensajes o registro de eventos?]
-	\textbf{Para las interacciones asíncronas elijo:} \guia{cola de mensajes / registro de eventos / ambos.}\\
-	\textbf{Justificación (orden de los mensajes, si hay que volver a leer eventos pasados, número de consumidores, costo de operación):} \guia{...}
+	\textbf{Para las interacciones asíncronas elijo:} \guia{cola de mensajes.}\\
+	\textbf{Justificación (orden de los mensajes, si hay que volver a leer eventos pasados, número de consumidores, costo de operación):} \guia{Son 18.000 lectura al dia menos de una por segundo en 8 horas. Cada mensaje es una tarea que se hace una vez. Kafka conviene con mas volumen o para releer eventos y aqui seria mas trabajo para 3 desarrolladores y mas carga para 3 servidores.}
 	\vspace{1.2cm}
 \end{respuesta}
 
@@ -224,21 +238,23 @@
 		\toprule
 		\textbf{Contenedor (servicio)} & \textbf{Servidor} & \textbf{Red(es)} & \textbf{Volumen} & \textbf{Por qué ahí} \\
 		\midrule
-		\guia{...} & \guia{S1/S2/S3} & \guia{...} & \guia{sí/no} & \guia{...} \\
-		\guia{...} & \guia{...} & \guia{...} & \guia{...} & \guia{...} \\
-		\guia{...} & \guia{...} & \guia{...} & \guia{...} & \guia{...} \\
-		\guia{...} & \guia{...} & \guia{...} & \guia{...} & \guia{...} \\
+		\guia{Lecturas} & \guia{S1} & \guia{general y privada 1} & \guia{no} & \guia{Lejos del portal} \\
+		\guia{PostgreSQL lecturas} & \guia{S1} & \guia{privada 1} & \guia{si} & \guia{Solo la usa lecturas} \\
+		\guia{PostgreSQL planillas} & \guia{S2} & \guia{general y privada 2} & \guia{si} & \guia{Guarda la deuda} \\
+		\guia{Pagos y notificaciones} & \guia{S3} & \guia{general y privada 3} & \guia{no} & \guia{Espera a la pasarela y usa poca CPU} \\
+        \guia{PostgreSQL pagos} & \guia{S3} & \guia{privada 3} & \guia{si} & \guia{Guarda los pagos} \\
+        \guia{RabbitMQ} & \guia{S3} & \guia{general} & \guia{si} & \guia{Pagos deja CPU libre} \\
 		\bottomrule
 	\end{tabularx}
 	\renewcommand{\arraystretch}{1}
-	\guia{Agregue las filas que necesite.}
+	\guia{Se define en un archivo de docker compose y se despliega la red general es overlay.}
 \end{respuesta}
 
 \begin{respuesta}[d.2 -- Justificación]
-	\textbf{Cómo evito que el portal afecte al envío de lecturas:} \guia{...}
+	\textbf{Cómo evito que el portal afecte al envío de lecturas:} \guia{ El portal esta en S2 y lecturas en S1, con bases separadas el portal tiene limite de CPU y memoria para el pico de 1 a 5}
 	\vspace{0.8cm}
 
-	\textbf{Cómo actualizo un servicio sin perder datos:} \guia{...}
+	\textbf{Cómo actualizo un servicio sin perder datos:} \guia{Respaldo la base, y cambio solo ese contenedor y reviso que responda. si falla vuelvo a la imagen anterior pero el volumen no se toca los mensajes esperan en RabbitMQ y las lecturas en la tableta, asi no se repite la perdida de un solo dia completo}
 	\vspace{0.8cm}
 \end{respuesta}
 
@@ -246,8 +262,8 @@
 \inciso{e}{1,25/10, Unidad I} Cuando un lecturista pierde la señal durante 60 minutos, el sistema queda dividido en dos partes que no se comunican. Decide qué debe priorizar el sistema en ese momento: \textbf{seguir registrando lecturas}, aunque la sede central vea datos desactualizados (disponibilidad), o \textbf{rechazar registros} hasta que vuelva la conexión (consistencia). Justifica tu decisión con el modelo CAP. Explica cómo se pondrían de acuerdo los datos cuando vuelva la conexión, por ejemplo qué pasa si la lectura del mismo medidor se registró dos veces.
 
 \begin{respuesta}[e -- Decisión según el modelo CAP]
-	\textbf{Mi sistema prioriza:} \guia{disponibilidad (AP) / consistencia (CP).}\\
-	\textbf{Justificación con el modelo CAP y los datos del caso:} \guia{...}
+	\textbf{Mi sistema prioriza:} \guia{disponibilidad (AP) para las lecturas.}\\
+	\textbf{Justificación con el modelo CAP y los datos del caso:} \guia{Con CP el lecturista pararia de 15 a 60 minutos en cada corte}
 	\vspace{1.0cm}
 
 	\textbf{Cómo se reconcilian los datos al volver la conexión:} \guia{...}
