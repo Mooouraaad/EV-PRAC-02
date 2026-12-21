@@ -263,13 +263,13 @@
 
 \begin{respuesta}[e -- Decisión según el modelo CAP]
 	\textbf{Mi sistema prioriza:} \guia{disponibilidad (AP) para las lecturas.}\\
-	\textbf{Justificación con el modelo CAP y los datos del caso:} \guia{Con CP el lecturista pararia de 15 a 60 minutos en cada corte}
+	\textbf{Justificación con el modelo CAP y los datos del caso:} \guia{Con CP el lecturista pararia de 15 a 60 minutos en cada corte. Con AP sigue registrado. la oficina ve datos atrasados y se tolera porque la planilla  se calcula despues del 27. En pago pefiero CP sin confirmacion no se marca como pagado}
 	\vspace{1.0cm}
 
-	\textbf{Cómo se reconcilian los datos al volver la conexión:} \guia{...}
+	\textbf{Cómo se reconcilian los datos al volver la conexión:} \guia{Al volver la señal la table envia lo guardado si hay dos lecturas distintas del mismo medidor vale mas recente segun ña hora de la tableta y la otra queda como historial}
 	\vspace{1.0cm}
 
-	\textbf{Cómo evito que una lectura quede registrada dos veces:} \guia{...}
+	\textbf{Cómo evito que una lectura quede registrada dos veces:} \guia{Cada lectura lleva el ID nico. Si llega repetido se ignora}
 	\vspace{0.8cm}
 \end{respuesta}
 
