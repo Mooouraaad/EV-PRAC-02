@@ -179,11 +179,11 @@
 		\toprule
 		\textbf{Función del caso} & \textbf{¿Separada o junta?} & \textbf{Con qué componente queda y por qué} \\
 		\midrule
-		Registro de lecturas & \guia{...} & \guia{...} \\
-		Cálculo de planillas & \guia{...} & \guia{...} \\
-		Cobro en línea & \guia{...} & \guia{...} \\
-		Notificaciones por SMS & \guia{...} & \guia{...} \\
-		Portal ciudadano & \guia{...} & \guia{...} \\
+		Registro de lecturas & \guia{Separada} & \guia{Servicios de lectura en la ultima actualizacion se perdio un dia completo de un sector, y es la que mas datos reciben unas 18\,000 lecturas al dia del 20 al 27. Asi sigue recibiendo aunque el portal este lleno o se actualice otros servicio.} \\
+		Cálculo de planillas & \guia{Junta} & \guia{Con el portal planillas calcula la deuda y el portal la muestra  el calculo  se hace despues del 27 y queda listo antes del 1, cuando se llena el portal.} \\
+		Cobro en línea & \guia{Junta} & \guia{Con notificaciones los dos dependen de un proveedor externo que pueden tardar o fallar y esa espera queda en un solo servicio.} \\
+		Notificaciones por SMS & \guia{Junta} & \guia{Con pagos el SMS sale justo despues de que se  confirme el apgo} \\
+		Portal ciudadano & \guia{Junta} & \guia{Con plainillas usan los mismos datos y separarlos seria un servicio mas para 3 desarrolladores} \\
 		\bottomrule
 	\end{tabularx}
 	\renewcommand{\arraystretch}{1}
